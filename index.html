@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Campus Events</title>
+    <meta name="description" content="Discover and register for upcoming academic events on campus.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <h1 class="logo">Campus<span>Events</span></h1>
+            <nav>
+                <a href="index.html" class="active">Events</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        <section class="hero text-center glass-panel rounded-xl shadow-lg p-5 mb-5 align-center">
+            <h2 class="hero-title">Discover Upcoming Events</h2>
+            <p class="hero-subtitle">Expand your horizons, meet new people, and learn something new.</p>
+        </section>
+
+        <section id="events-loader" class="text-center py-5">
+            <div class="loader"></div>
+            <p>Loading events...</p>
+        </section>
+
+        <section id="events-grid" class="events-grid" style="display: none;">
+            <!-- Event cards will be populated here by JS -->
+        </section>
+    </main>
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-event-title" class="mb-4">Register for Event</h2>
+            <form id="registration-form">
+                <input type="hidden" id="reg-event-id" name="event_id">
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" name="student_name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="reg-student-id">Student ID</label>
+                    <input type="text" id="reg-student-id" name="student_id" required placeholder="S1234567">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">University Email</label>
+                    <input type="email" id="reg-email" name="email" required placeholder="john.doe@university.edu">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Confirm Registration</button>
+            </form>
+            <div id="reg-message" class="mt-3 text-center text-sm"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
